@@ -4,16 +4,214 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>University Portal</title>
+  <style>
+    :root {
+      --maroon: #7a1f2b;
+      --gold: #d9a441;
+      --cream: #fbf6ec;
+      --ink: #2b2226;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* Sticky pill navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--cream);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      border-bottom: 2px solid var(--gold);
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--maroon);
+      border: 1px solid var(--maroon);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+    nav a:hover {
+      background: var(--maroon);
+      color: #fff;
+    }
+
+    /* Hero: two columns */
+    .hero {
+      background: linear-gradient(120deg, var(--maroon), #4a1019);
+      color: #fff;
+      padding: 60px 20px;
+    }
+    .hero-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      margin: 0 0 10px;
+    }
+    .hero .tagline { color: var(--gold); font-style: italic; margin: 0 0 10px; }
+    .badge {
+      background: var(--gold);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .badge span { display: block; font-size: 2rem; }
+
+    main { max-width: 1000px; margin: 0 auto; padding: 20px; }
+    section { padding: 30px 0; }
+    section h2 {
+      color: var(--maroon);
+      border-left: 6px solid var(--gold);
+      padding-left: 12px;
+      margin-top: 0;
+    }
+
+    /* Card grids */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      border-top: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    }
+    .card h3 { margin-top: 0; color: var(--maroon); }
+
+    /* Registration steps */
+    .steps { counter-reset: step; list-style: none; padding: 0; }
+    .steps li {
+      counter-increment: step;
+      background: #fff;
+      margin-bottom: 10px;
+      padding: 12px 12px 12px 56px;
+      border-radius: 8px;
+      position: relative;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      width: 32px;
+      height: 32px;
+      background: var(--maroon);
+      color: #fff;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 32px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: var(--ink);
+      color: #eee;
+      text-align: center;
+      padding: 25px 20px;
+      border-top: 4px solid var(--gold);
+    }
+
+    @media (max-width: 700px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.1rem; }
+    }
+  </style>
 </head>
-
 <body>
-  <h1>University Portal</h1>
-  <p>Welcome to the Cloud Computing practical website.</p>
 
-  <h2>Department of Computer Science</h2>
-  <p>Learning cloud technologies through practical activities.</p>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Student Services</a>
+    <a href="#registration">Student Registration</a>
+    <a href="#academics">Academic Departments</a>
+    <a href="#contact">Contact Us</a>
+  </nav>
 
-  <h2>Student Services</h2>
-<p>Support for registration, advising and student activities.</p>
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <h1>University Portal</h1>
+        <p class="tagline">Learn. Build. Deploy.</p>
+        <p>Welcome to the Cloud Computing practical website.</p>
+      </div>
+      <div class="badge">
+        <span>CI/CD</span>
+        Automated with GitHub Actions
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="department">
+      <h2>Department of Computer Science</h2>
+      <p>Learning cloud technologies through practical activities.</p>
+    </section>
+
+    <section id="services">
+      <h2>Student Services</h2>
+      <p>Support for registration, advising and student activities.</p>
+      <div class="grid">
+        <div class="card"><h3>Advising</h3><p>Guidance on courses and study plans.</p></div>
+        <div class="card"><h3>Library</h3><p>Books, journals and quiet study spaces.</p></div>
+        <div class="card"><h3>Student Activities</h3><p>Clubs, societies and events.</p></div>
+      </div>
+    </section>
+
+    <section id="registration">
+      <h2>Student Registration</h2>
+      <ol class="steps">
+        <li>Create your student account on the portal.</li>
+        <li>Choose your courses for the semester.</li>
+        <li>Submit your registration form.</li>
+        <li>Confirm your schedule with the registration office.</li>
+      </ol>
+    </section>
+
+    <section id="academics">
+      <h2>Academic Departments</h2>
+      <div class="grid">
+        <div class="card"><h3>Computer Science</h3><p>Programming, algorithms and cloud computing.</p></div>
+        <div class="card"><h3>Software Engineering</h3><p>Design, testing and delivery of software.</p></div>
+        <div class="card"><h3>Information Technology</h3><p>Networks, systems and IT services.</p></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <div class="grid">
+        <div class="card"><h3>Email</h3><p>info@university.edu</p></div>
+        <div class="card"><h3>Phone</h3><p>+92 000 0000000</p></div>
+        <div class="card"><h3>Office Hours</h3><p>Monday to Friday, 9 AM to 4 PM</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Department of Computer Science</p>
+  </footer>
+
 </body>
 </html>
