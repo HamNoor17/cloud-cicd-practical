@@ -6,21 +6,23 @@ on:
   workflow_dispatch:
 
 jobs:
-  test-website:
+  build:
+    name: Build and Validate
     runs-on: ubuntu-latest
     steps:
-      - name: Get Website Code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - name: Check index.html exists
+        run: test -f index.html
+      - name: Check HTML structure
+        run: grep -qi "<html" index.html
 
-      - name: Check Website File
+  test:
+    name: Run Website Tests
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check content
         run: |
-          test -f index.html
-          echo "Website file found"
-
-      - name: Test HTML Content
-        run: |
-          grep -qi "<html" index.html
           grep -q "University Portal" index.html
-
-      - name: Complete Workflow
-        run: echo "All checks passed"
+          grep -q "Department of Computer Science" index.html
